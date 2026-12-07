@@ -53,7 +53,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 /* portfolio */
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .pc{grid-column:span 2;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:14px}
-.pc:nth-child(1){grid-column:span 4}.pc:nth-child(4){grid-column:span 4}.pc:nth-child(5),.pc:nth-child(2),.pc:nth-child(3){grid-column:span 2}.pc:nth-child(6){grid-column:span 2}
+.pc:nth-child(n){grid-column:span 2}
 .pv{border-radius:16px;overflow:hidden;height:300px;position:relative;border:1px solid var(--darkline);transition:transform .35s,box-shadow .35s}
 .pc:hover .pv,.pc:focus-visible .pv{transform:translateY(-6px);box-shadow:0 26px 50px -20px rgba(79,124,255,.5)}
 .pc h3{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#fff}
@@ -130,3 +130,18 @@ dialog::backdrop{background:rgba(6,9,20,.7);backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 [hidden]{display:none!important}
+
+.grid>*,.pc{min-width:0}.pc h3{flex-wrap:wrap}.tag{white-space:normal}
+
+.cmeth{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.cmeth .btn{min-height:50px}
+.cnote{max-width:34em;margin-bottom:22px}
+.next{display:grid;gap:12px;margin:0 0 26px;padding:0;list-style:none;counter-reset:n}
+.next li{display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:start;counter-increment:n}
+.next li::before{content:counter(n);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:1px solid var(--blue);display:grid;place-items:center;font-size:.85rem;color:var(--blue);font-weight:700}
+.next b{display:block}.next span{color:var(--muted);font-size:.95rem;grid-column:2}
+form h3{margin-bottom:-6px;font-size:1.2rem}
+.status a{color:var(--blue);font-weight:600}
+@media(max-width:600px){.cmeth .btn{width:100%;justify-content:center}}
+
+.grid[data-n="5"] .pc:nth-child(4){grid-column:2/span 2}.grid[data-n="5"] .pc:nth-child(5){grid-column:4/span 2}.grid[data-n="4"] .pc:nth-child(4){grid-column:3/span 2}
+@media(max-width:960px){.grid[data-n] .pc:nth-child(n){grid-column:span 1}.grid[data-n] .pc:nth-child(1){grid-column:span 2}}

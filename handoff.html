@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Project handoff | Landiqoo</title>
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<style>
+:root{--navy:#0B1020;--blue:#4F7CFF;--violet:#8B5CF6;--text:#111827;--muted:#6B7280;--line:#E5E7EB;--bg:#F7F8FC;--g:linear-gradient(120deg,#4F7CFF,#8B5CF6);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+header{background:var(--navy);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:10px}header img{width:30px;height:30px}header b{font-size:1.25rem;letter-spacing:-.03em}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}.hcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,40px)}
+.hkicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}h1{margin:0 0 14px;font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.03em;line-height:1.1}
+h2{font-size:1.05rem;margin:0 0 10px}.hmsg{color:var(--muted);white-space:pre-line;margin:0 0 6px}.hsec{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.hbtn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;word-break:break-all}.hbtn:hover{filter:brightness(1.08)}
+.hlist{margin:0;padding:0;list-style:none;display:grid;gap:8px}.hl{color:var(--blue);font-weight:600;word-break:break-word}.chk li::before{content:"✓";color:var(--violet);font-weight:700;margin-right:10px}
+.hnote,.err{color:var(--muted);font-size:.9rem}.state{text-align:center;padding:48px 16px}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style></head>
+<body><header><img src="assets/logo-mark.png" alt="" width="30" height="30"><b>Landiqoo</b></header>
+<main id="root"><p class="state" role="status">Loading your handoff page…</p></main>
+<script src="js/config.js"></script><script src="js/handoff-view.js"></script>
+<script>
+(async function(){
+ const root=document.getElementById("root"),t=new URLSearchParams(location.search).get("t")||"";
+ const msg=m=>{root.innerHTML="";const p=document.createElement("p");p.className="state";p.setAttribute("role","status");p.textContent=m;root.append(p)};
+ if(!/^[A-Za-z0-9]{16,40}$/.test(t))return msg("This handoff link is not valid. Please check the link in your email.");
+ try{
+  let h=null;
+  if(LQ_ON&&LQ.functionId){
+   const r=await fetch(LQ.endpoint+"/functions/"+LQ.functionId+"/executions",{method:"POST",headers:{"X-Appwrite-Project":LQ.projectId,"Content-Type":"application/json"},body:JSON.stringify({body:JSON.stringify({action:"handoff",token:t}),async:false,method:"POST",path:"/"})});
+   const e=await r.json();if(!r.ok)throw new Error(e.message||"request failed");
+   const out=JSON.parse(e.responseBody||"{}");if(!out.ok){return msg(out.error==="expired"?"This handoff page has expired. Please contact Landiqoo for a new link.":"This handoff page could not be found. It may have been withdrawn.")}
+   h=out.handoff;
+  }else{const db=JSON.parse(localStorage.getItem("lq-dash-v1")||"{}");h=(db.handoffs||{})[t]||null;
+   if(h&&h.expiresAt&&new Date(h.expiresAt)<new Date())return msg("This handoff page has expired. Please contact Landiqoo for a new link.")}
+  if(!h)return msg("This handoff page could not be found. It may have been withdrawn.");
+  document.title=(h.project||"Project")+" handoff | Landiqoo";renderHandoff(root,h);
+ }catch(e){msg("Sorry, this page could not be loaded right now. Please try again later or email "+LQ.contactEmail+".")}
+})();
+</script></body></html>

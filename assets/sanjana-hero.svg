@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FAF7F2"/><stop offset="1" stop-color="#EADBCB"/></linearGradient><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="800" height="1000" fill="url(#g)"/><path d="M120 1000V400a280 280 0 0 1 560 0v600z" fill="#fff" opacity=".35"/><circle cx="560" cy="250" r="90" fill="#C38F91" opacity=".35"/>
+<ellipse cx="400" cy="935" rx="250" ry="22" fill="#642D3D" opacity=".2" filter="url(#b)"/>
+<path d="M330 330c-20 60-10 150 20 190l50-30 50 30c30-40 40-130 20-190-20-60-120-60-140 0z" fill="#642D3D"/>
+<ellipse cx="400" cy="345" rx="44" ry="56" fill="#EAD3C0"/><rect x="384" y="392" width="32" height="48" fill="#EAD3C0"/>
+<path d="M300 470c40-30 160-30 200 0l30 90-60 20-20 340H350l-20-340-60-20z" fill="#642D3D"/>
+<path d="M350 580c-60 140-130 280-160 360h420c-30-80-100-220-160-360z" fill="#642D3D"/><path d="M400 600c20 120 40 240 120 340h-60c-60-90-70-220-60-340z" fill="#fff" opacity=".1"/>
+<path d="M360 450l40 70 40-70" fill="none" stroke="#EADBCB" stroke-width="6" stroke-linecap="round"/></svg>
