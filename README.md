@@ -20,7 +20,7 @@ The admin dashboard and the Appwrite setup live in the separate `Landiqoodashboa
 Until `js/config.js` is filled in (same values in both repositories), the website simply shows its built-in list.
 
 ## Two settings to fill in (top of `js/main.js`)
-- `WHATSAPP_NUMBER`: digits with country code, e.g. `919876543210`. WhatsApp buttons stay hidden until it is set.
+- `WHATSAPP_NUMBER`: currently `919521284037`. The contact form opens WhatsApp to this number with the visitor's details filled in; the visitor must press Send. (A website cannot deliver WhatsApp messages by itself.) If you also set `WEB3FORMS_KEY`, the form emails instead.
 - `WEB3FORMS_KEY`: free key from web3forms.com. Until set, the form says it is not connected and points visitors to email/WhatsApp.
 
 ## Placeholders

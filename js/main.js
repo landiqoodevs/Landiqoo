@@ -5,7 +5,7 @@ const STUDIO_KAJU_IMG="",COMPACT_MEDIA_IMG=""; // optional card images (an https
       Until you replace "WHATSAPP_NUMBER_HERE", all WhatsApp buttons stay hidden from visitors.
    2) WEB3FORMS_KEY: your free access key from web3forms.com (it is safe to be public). Until it is set, the form
       tells visitors that it is not connected yet and points them to email/WhatsApp instead. */
-const WHATSAPP_NUMBER="WHATSAPP_NUMBER_HERE";
+const WHATSAPP_NUMBER="919521284037";
 const WEB3FORMS_KEY="";
 const CONTACT_EMAIL="landiqoofounders@gmail.com";
 const WHATSAPP_MESSAGE="Hi Landiqoo! I’m interested in getting a website for my business. I’d like to discuss my project.";
@@ -63,10 +63,10 @@ function contactLinks(p){p.append(" Please ",Object.assign(document.createElemen
 function noKey(st){st.replaceChildren("The project form isn’t connected yet, so your message was not sent.");contactLinks(st)}
 function fail(st,m){st.replaceChildren(m);contactLinks(st)}
 $("#mailBtn").href=MAIL_URL;$$(".mailLnk,#mailLnk").forEach(a=>a.href=MAIL_URL);
-if(WA_OK){const b=$("#waBtn");b.href=WA_URL;b.hidden=false;const f=$("#waFootLnk");f.href=WA_URL;$("#waFoot").hidden=false;
- const s=$("#ctaSecondary");s.href=WA_URL;s.textContent="Chat on WhatsApp";s.target="_blank";s.rel="noopener noreferrer"}
+if(WA_OK){const b=$("#waBtn");b.href=WA_URL;b.hidden=false;const f=$("#waFootLnk");f.href=WA_URL;$("#waFoot").hidden=false}
 else console.info("Landiqoo: WhatsApp buttons are hidden because WHATSAPP_NUMBER is not set in js/main.js.");
-$("#nt").textContent=WEB3FORMS_KEY?"We’ll use your details only to reply to your enquiry.":"The form isn’t connected yet. For now, please use email"+(WA_OK?" or WhatsApp":"")+" above.";
+$("#nt").textContent=WEB3FORMS_KEY?"We’ll use your details only to reply to your enquiry.":(WA_OK?"Sending opens WhatsApp with your details ready. Press Send there to deliver them.":"The form isn’t connected yet. For now, please use email above.");
+const SEND_LABEL=(!WEB3FORMS_KEY&&WA_OK)?"Send via WhatsApp":"Send message";$("#sb").textContent=SEND_LABEL;
 $("#nt").hidden=false;
 let sending=false;
 $("#f").onsubmit=async ev=>{ev.preventDefault();let ok=true,first=null;
@@ -75,14 +75,19 @@ if(!ok){first.focus();return}
 const st=$("#st"),sb=$("#sb");
 if(sending)return;
 st.hidden=false;
-if(!WEB3FORMS_KEY){noKey(st);return}
+if(!WEB3FORMS_KEY){
+ if(!WA_OK){noKey(st);return}
+ const msg="New website enquiry from the Landiqoo site\n\nName: "+$("#n").value.trim()+"\nEmail: "+$("#e").value.trim()+"\nProject type: "+$("#t").value+"\n\nMessage:\n"+$("#m").value.trim();
+ const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+ window.open(url,"_blank","noopener");
+ st.replaceChildren("WhatsApp is opening with your details ready. Please press Send in WhatsApp to deliver your enquiry. ",Object.assign(document.createElement("a"),{href:url,target:"_blank",rel:"noopener noreferrer",textContent:"Open WhatsApp again"}));return}
 sending=true;sb.disabled=true;sb.textContent="Sending…";st.textContent="Sending your message…";
 const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
 try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"New Landiqoo inquiry: "+$("#t").value,from_name:"Landiqoo website",name:$("#n").value.trim(),email:$("#e").value.trim(),project_type:$("#t").value,message:$("#m").value.trim(),botcheck:$("#bc").checked})});
 const d=await r.json();if(!r.ok||!d.success)throw 0;
 st.textContent="Thanks, your message was sent. We’ll reply by email.";$("#f").reset();$$("#f [aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"))}
 catch(e){fail(st,e&&e.name==="AbortError"?"The request took too long, so your message may not have been sent.":"Something went wrong, so your message was not sent.")}
-finally{clearTimeout(to);sending=false;sb.disabled=false;sb.textContent="Send message"}};
+finally{clearTimeout(to);sending=false;sb.disabled=false;sb.textContent=SEND_LABEL}};
 
 /* ---- Morning / night theme ----
    Automatic: 06:00 to 17:59 = light (morning/day), 18:00 to 05:59 = dark (night), by the visitor's own clock.
