@@ -1,43 +1,41 @@
-# Landiqoo: website + admin dashboard
+# Landiqoo website
 
-Static HTML, CSS and vanilla JavaScript. No build step. Works on GitHub Pages.
+Static HTML, CSS and vanilla JavaScript. No build step. Works on GitHub Pages at https://landiqoodevs.github.io/Landiqoo/ .
 
-## What's here
+## Files
 | Path | What it is |
 |---|---|
 | `index.html`, `css/`, `js/main.js` | The public website |
-| `js/config.js` | **One settings file** for the website and the dashboard (Appwrite IDs, contact email) |
-| `dashboard/` | Your private dashboard: overview, project tracker, guided delivery, settings/backup |
-| `handoff.html` | The private page a client opens from your delivery email |
-| `appwrite/functions/landiqoo-api/` | Secure server function: sends client emails, serves handoff pages |
-| `appwrite/SETUP.md` | Step-by-step Appwrite setup (about 20 minutes) |
+| `js/config.js` | Connection settings shared with the dashboard repository (`Landiqoodashboard`) |
+| `handoff.html`, `js/handoff-view.js` | The private page a client opens from your delivery email |
+| `assets/` | Logo and portfolio artwork |
 
-## How the pieces connect
-1. In the dashboard you add a project and tick **Show on the Landiqoo website**. Only the public fields you type there (label, category, description, note, live link, order) are stored in a public "portfolio" collection. Notes, client names/emails and dates stay private.
-2. The website's **Our Work** section loads that public collection. If the backend isn't set up or is unreachable, the built-in list is shown instead (Drisha, Studio Kaju, Compact Media, BaGGistrie, Sanjana).
-3. **Deliver** walks you through: checklist, links for the client, a private handoff page, and the client email. Marking it delivered updates the dashboard's counts.
+The admin dashboard and the Appwrite setup live in the separate `Landiqoodashboard` repository.
 
-## Try it now (no setup)
-Open `dashboard/index.html` through any local server (`npx serve .`, then visit `/dashboard/`). Until `js/config.js` is filled in, it runs in **Local demo mode**: data stays in your browser only, the handoff page works on this browser only, and automatic email is unavailable (you get an "Open in my email app" button instead).
+## How the website and dashboard connect
+1. In the dashboard you tick **Show on the Landiqoo website** for a project. Only its public fields are published.
+2. **Our Work** loads those projects. If the backend is not set up or is unreachable, the built-in list is shown (Drisha, Studio Kaju, Compact Media, BaGGistrie, Sanjana).
+3. Delivery emails link clients to `handoff.html` on this site.
 
-## Go live
-Follow `appwrite/SETUP.md`, then fill in `js/config.js`. Those steps and the email function were written without access to your Appwrite account and have not been tested against it. The code was tested against a simulated Appwrite server, so expect to fix small differences on first connection.
+Until `js/config.js` is filled in (same values in both repositories), the website simply shows its built-in list.
 
-## Placeholders to replace
-- **Studio Kaju and Compact Media** currently show neutral placeholder text ("A website designed and built by Landiqoo. Full project details will be added here."), no live link, no image. Fill them in from the dashboard, or edit them in `js/main.js` (`P` list). Add their live links and a real description.
-- The five sample projects the demo dashboard starts with have placeholder statuses ("Review"). Set the real ones.
-- WhatsApp number and Web3Forms key: see the top of `js/main.js`.
-- `DRISHA_URL`, `BAGG_URL`, `SANJ_URL` in `js/main.js` (live links).
+## Two settings to fill in (top of `js/main.js`)
+- `WHATSAPP_NUMBER`: digits with country code, e.g. `919876543210`. WhatsApp buttons stay hidden until it is set.
+- `WEB3FORMS_KEY`: free key from web3forms.com. Until set, the form says it is not connected and points visitors to email/WhatsApp.
 
-## Test checklist
-1. Site: five cards in Our Work, each opens; nothing about an estate demo page.
-2. Dashboard (demo mode): add a project, filter, search, edit, deliver one end to end, preview the handoff page, mark delivered, export a backup.
-3. After connecting Appwrite: sign in, Settings > Test connection, tick "Show on website" on a project and reload the public site, then send a test delivery email to yourself and open the handoff link in a private window.
+## Placeholders
+- Studio Kaju and Compact Media show neutral placeholder text with no live link. Add real descriptions and links (in the dashboard, or in `js/main.js`).
+- `DRISHA_URL`, `BAGG_URL`, `SANJ_URL` in `js/main.js`: live links.
+
+## Morning / night theme
+The site is light from 06:00 to 17:59 and dark from 18:00 to 05:59 by the visitor's own clock, and switches by itself if the page is open at the change. The sun/moon button in the header cycles Auto, Light and Dark and remembers the choice on that device. To move the switch times, edit `MORNING_HOUR` and `NIGHT_HOUR` at the bottom of `js/main.js` (and the matching `6` and `18` in the small script in `index.html`'s head).
+
+## Card images for Studio Kaju, Compact Media and every other project
+In the dashboard (Landiqoodashboard repo), edit a project, paste its **Live website URL**, and a screenshot is fetched automatically for the card. Then either let the database publish it, or go to Settings > **Export portfolio.json** and put that file next to `index.html` in this repo. The site shows `portfolio.json` automatically. You can also set `STUDIO_KAJU_URL`, `STUDIO_KAJU_IMG`, `COMPACT_MEDIA_URL`, `COMPACT_MEDIA_IMG` at the top of `js/main.js`.
 
 ## Publish
 ```
 git add .
-git commit -m "Add dashboard, handoff page and data-driven portfolio"
+git commit -m "Contact journey, data-driven portfolio, handoff page"
 git push
 ```
-GitHub Pages serves the dashboard at `/dashboard/`. The dashboard is hidden from search engines (noindex) but is protected by your Appwrite login, not by its address.
