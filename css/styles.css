@@ -158,3 +158,24 @@ html.theme-anim,html.theme-anim *{transition:background-color .6s ease,color .6s
 @media(max-width:960px){.navr{margin-left:auto}}
 
 .fcta .btn-s{color:#fff;border-color:rgba(255,255,255,.28)}.fcta .btn-s:hover{border-color:#fff;color:#fff}
+
+/* ---- premium marquee (theme-aware: uses the site's own light/dark variables) ---- */
+.marquee{position:relative;overflow:hidden;background:var(--white);border-block:1px solid var(--line);padding:clamp(14px,2.2vw,22px) 0;display:grid;gap:clamp(8px,1.4vw,14px);
+ --mq-a:color-mix(in srgb,var(--blue) 82%,#000);--mq-b:color-mix(in srgb,var(--violet) 82%,#000)}
+:root[data-theme="dark"] .marquee{--mq-a:color-mix(in srgb,var(--blue) 80%,#fff);--mq-b:color-mix(in srgb,var(--violet) 80%,#fff)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;will-change:transform;animation:mq-left 44s linear infinite}
+.mq-b .mq-track{animation-name:mq-right;animation-duration:60s}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;flex:none;align-items:center}
+.mq-u{display:flex;flex:none;align-items:center}
+.mq-i,.mq-s{flex:none;white-space:nowrap;text-transform:uppercase}
+.mq-a .mq-i{font-weight:800;font-size:clamp(1.2rem,3.1vw,2.1rem);letter-spacing:.16em;line-height:1.25;color:var(--text)}
+.mq-b .mq-i{font-weight:600;font-size:clamp(.74rem,1.45vw,.95rem);letter-spacing:.22em;line-height:1.6;color:var(--muted)}
+.mq-i.hl{color:transparent;background:linear-gradient(90deg,var(--mq-a),var(--mq-b));-webkit-background-clip:text;background-clip:text}
+.mq-s{padding:0 clamp(16px,2.6vw,36px);line-height:1;font-variant-emoji:text;background:linear-gradient(135deg,var(--mq-a),var(--mq-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mq-a .mq-s{font-size:clamp(.8rem,1.5vw,1.1rem)}.mq-b .mq-s{font-size:clamp(.6rem,1vw,.75rem)}
+@keyframes mq-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes mq-right{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none;width:auto;justify-content:center}.mq-group:nth-child(n+2){display:none}.mq-group{flex-wrap:wrap;justify-content:center}.mq-u:nth-child(n+2){display:none}.mq{-webkit-mask-image:none;mask-image:none}}
